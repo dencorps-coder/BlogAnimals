@@ -1,20 +1,103 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello BlogController!{% endblock %}
+{% block title %}Blog Animals - Découvrez le monde animal{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <!-- Hero Section -->
+    <div class="hero fade-in-up">
+        <h1>🐾 Bienvenue sur Blog Animals</h1>
+        <p>Découvrez le monde fascinant des animaux à travers nos histoires et nos découvertes</p>
+        <div class="mt-4">
+            <a href="{{ path('app_animals_index') }}" class="btn btn-primary">
+                🐾 Découvrir nos animaux
+            </a>
+            <a href="{{ path('app_animals_new') }}" class="btn btn-success">
+                ➕ Ajouter un animal
+            </a>
+        </div>
+    </div>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <!-- Statistics -->
+    <div class="card fade-in-up mb-4">
+        <div class="text-center">
+            <h2>📊 Nos Statistiques</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div>
+                    <h3 style="font-size: 2.5rem; color: #667eea; margin-bottom: 0.5rem;">{{ totalAnimals }}</h3>
+                    <p>Animaux enregistrés</p>
+                </div>
+                <div>
+                    <h3 style="font-size: 2.5rem; color: #28a745; margin-bottom: 0.5rem;">∞</h3>
+                    <p>Histoires à découvrir</p>
+                </div>
+                <div>
+                    <h3 style="font-size: 2.5rem; color: #dc3545; margin-bottom: 0.5rem;">❤️</h3>
+                    <p>Passion pour les animaux</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/laragon/www/BlogAnimals/src/Controller/BlogController.php</code></li>
-        <li>Your template at <code>C:/laragon/www/BlogAnimals/templates/blog/index.html.twig</code></li>
-    </ul>
-</div>
+    <!-- Recent Animals -->
+    {% if recentAnimals is not empty %}
+        <div class="card fade-in-up">
+            <h2 class="text-center mb-4">🌟 Nos Derniers Ajouts</h2>
+            <div class="animals-grid">
+                {% for animal in recentAnimals %}
+                    <div class="animal-card">
+                        <div class="animal-image">
+                            🐾
+                        </div>
+                        <div class="animal-content">
+                            <h3 class="animal-name">{{ animal.Name }}</h3>
+                            {% if animal.Type_id %}
+                                <span class="animal-type">{{ animal.Type_id.name }}</span>
+                            {% endif %}
+                            <p class="animal-comment">{{ animal.Comment|length > 80 ? animal.Comment|slice(0, 80) ~ '...' : animal.Comment }}</p>
+                            <div class="animal-actions">
+                                <a href="{{ path('app_animals_show', {'id': animal.id}) }}" class="btn btn-primary">
+                                    👁️ Découvrir
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ path('app_animals_index') }}" class="btn btn-secondary">
+                    Voir tous les animaux →
+                </a>
+            </div>
+        </div>
+    {% else %}
+        <div class="card text-center fade-in-up">
+            <h2>🐾 Commencez votre collection</h2>
+            <p class="mb-3">Il n'y a pas encore d'animaux dans notre collection. Soyez le premier à en ajouter !</p>
+            <a href="{{ path('app_animals_new') }}" class="btn btn-success">
+                ➕ Ajouter le premier animal
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- Features -->
+    <div class="card fade-in-up mt-4">
+        <h2 class="text-center mb-4">✨ Pourquoi Blog Animals ?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div class="text-center">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+                <h3>Découvrez</h3>
+                <p>Explorez une collection unique d'animaux avec leurs histoires fascinantes</p>
+            </div>
+            <div class="text-center">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">✍️</div>
+                <h3>Partagez</h3>
+                <p>Ajoutez vos propres animaux et partagez leurs histoires avec la communauté</p>
+            </div>
+            <div class="text-center">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+                <h3>Explorez</h3>
+                <p>Naviguez facilement à travers notre collection organisée par types</p>
+            </div>
+        </div>
+    </div>
 {% endblock %}

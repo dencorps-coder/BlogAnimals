@@ -1,4 +1,28 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_start(form, {'attr': {'class': 'card'}}) }}
+    <div class="form-group">
+        {{ form_label(form.Name, 'Nom de l\'animal', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.Name, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le nom de l\'animal'}}) }}
+        {{ form_errors(form.Name) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.Type_id, 'Type d\'animal', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.Type_id, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.Type_id) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.Comment, 'Description', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.Comment, {'attr': {'class': 'form-control', 'rows': 5, 'placeholder': 'Décrivez cet animal, ses caractéristiques, son habitat, etc.'}}) }}
+        {{ form_errors(form.Comment) }}
+    </div>
+
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary">
+            {{ button_label|default('💾 Enregistrer') }}
+        </button>
+        <a href="{{ path('app_animals_index') }}" class="btn btn-secondary">
+            ← Annuler
+        </a>
+    </div>
 {{ form_end(form) }}

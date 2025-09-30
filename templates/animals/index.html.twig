@@ -1,37 +1,54 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Animals index{% endblock %}
+{% block title %}Nos Animaux - Blog Animals{% endblock %}
 
 {% block body %}
-    <h1>Animals index</h1>
+    <!-- Hero Section -->
+    <div class="hero fade-in-up">
+        <h1>🐾 Nos Animaux</h1>
+        <p>Découvrez notre collection d'animaux fascinants et leurs histoires uniques</p>
+    </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Comment</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for animal in animals %}
-            <tr>
-                <td>{{ animal.id }}</td>
-                <td>{{ animal.Name }}</td>
-                <td>{{ animal.Comment }}</td>
-                <td>
-                    <a href="{{ path('app_animals_show', {'id': animal.id}) }}">show</a>
-                    <a href="{{ path('app_animals_edit', {'id': animal.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    <!-- Actions -->
+    <div class="text-center mb-4">
+        <a href="{{ path('app_animals_new') }}" class="btn btn-success">
+            ➕ Ajouter un nouvel animal
+        </a>
+    </div>
 
-    <a href="{{ path('app_animals_new') }}">Create new</a>
+    <!-- Animals Grid -->
+    {% if animals is not empty %}
+        <div class="animals-grid">
+            {% for animal in animals %}
+                <div class="animal-card fade-in-up">
+                    <div class="animal-image">
+                        🐾
+                    </div>
+                    <div class="animal-content">
+                        <h3 class="animal-name">{{ animal.Name }}</h3>
+                        {% if animal.Type_id %}
+                            <span class="animal-type">{{ animal.Type_id.name }}</span>
+                        {% endif %}
+                        <p class="animal-comment">{{ animal.Comment|length > 100 ? animal.Comment|slice(0, 100) ~ '...' : animal.Comment }}</p>
+                        <div class="animal-actions">
+                            <a href="{{ path('app_animals_show', {'id': animal.id}) }}" class="btn btn-primary">
+                                👁️ Voir
+                            </a>
+                            <a href="{{ path('app_animals_edit', {'id': animal.id}) }}" class="btn btn-secondary">
+                                ✏️ Modifier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card text-center">
+            <h2>🐾 Aucun animal trouvé</h2>
+            <p class="mb-3">Il n'y a pas encore d'animaux dans notre collection.</p>
+            <a href="{{ path('app_animals_new') }}" class="btn btn-success">
+                ➕ Ajouter le premier animal
+            </a>
+        </div>
+    {% endif %}
 {% endblock %}

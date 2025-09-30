@@ -23,7 +23,7 @@ class Animals
     private ?string $Comment = null;
 
     #[ORM\ManyToOne(inversedBy: 'comment_id')]
-    private ?Comment $comment = null;
+    private ?Comment $animalComment = null;
 
     public function getId(): ?int
     {
@@ -59,9 +59,21 @@ class Animals
         return $this->Comment;
     }
 
-    public function setComment(string $Comment): static
+    public function setComment(?string $Comment): static
     {
         $this->Comment = $Comment;
+
+        return $this;
+    }
+
+    public function getAnimalComment(): ?Comment
+    {
+        return $this->animalComment;
+    }
+
+    public function setAnimalComment(?Comment $animalComment): static
+    {
+        $this->animalComment = $animalComment;
 
         return $this;
     }

@@ -19,11 +19,13 @@ class AnimalsType extends AbstractType
             ->add('Comment')
             ->add('Type_id', EntityType::class, [
                 'class' => Type::class,
-                'choice_label' => 'id',
-            ])
-            ->add('comment', EntityType::class, [
-                'class' => Comment::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
+                'placeholder' => 'Sélectionnez un type d\'animal',
+                'required' => false,
+                'empty_data' => null,
+                'attr' => [
+                    'class' => 'form-control'
+                ]
             ])
         ;
     }

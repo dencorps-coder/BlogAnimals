@@ -1,0 +1,84 @@
+{
+  "types": [
+    {
+      "name": "Félins",
+      "description": "Chats, lions, tigres, panthères et autres félins"
+    },
+    {
+      "name": "Poissons",
+      "description": "Animaux aquatiques à branchies"
+    },
+    {
+      "name": "Oiseaux",
+      "description": "Animaux à plumes et à ailes"
+    },
+    {
+      "name": "Reptiles",
+      "description": "Serpents, lézards, tortues et crocodiles"
+    },
+    {
+      "name": "Amphibiens",
+      "description": "Grenouilles, crapauds, salamandres"
+    },
+    {
+      "name": "Mammifères marins",
+      "description": "Baleines, dauphins, phoques, otaries"
+    },
+    {
+      "name": "Primates",
+      "description": "Singes, gorilles, chimpanzés, humains"
+    },
+    {
+      "name": "Rongeurs",
+      "description": "Souris, rats, écureuils, castors"
+    },
+    {
+      "name": "Carnivores",
+      "description": "Animaux se nourrissant principalement de viande"
+    },
+    {
+      "name": "Herbivores",
+      "description": "Animaux se nourrissant principalement de végétaux"
+    },
+    {
+      "name": "Insectes",
+      "description": "Abeilles, fourmis, papillons, coléoptères"
+    },
+    {
+      "name": "Arachnides",
+      "description": "Araignées, scorpions, acariens"
+    },
+    {
+      "name": "Mollusques",
+      "description": "Escargots, moules, poulpes, calmars"
+    },
+    {
+      "name": "Crustacés",
+      "description": "Crabes, homards, crevettes, langoustes"
+    },
+    {
+      "name": "Céphalopodes",
+      "description": "Pieuvres, calmars, seiches"
+    },
+    {
+      "name": "Échinodermes",
+      "description": "Étoiles de mer, oursins, concombres de mer"
+    },
+    {
+      "name": "Cnidaires",
+      "description": "Méduses, coraux, anémones de mer"
+    },
+    {
+      "name": "Vers",
+      "description": "Vers de terre, vers parasites, sangsues"
+    },
+    {
+      "name": "Annélides",
+      "description": "Vers segmentés comme les vers de terre"
+    },
+    {
+      "name": "Arthropodes",
+      "description": "Groupe le plus diversifié incluant insectes, arachnides, crustacés"
+    }
+  ]
+}

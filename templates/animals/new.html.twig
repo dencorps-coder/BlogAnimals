@@ -1,11 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Animals{% endblock %}
+{% block title %}Ajouter un animal - Blog Animals{% endblock %}
 
 {% block body %}
-    <h1>Create new Animals</h1>
+    <!-- Hero Section -->
+    <div class="hero fade-in-up">
+        <h1>➕ Ajouter un nouvel animal</h1>
+        <p>Partagez avec nous un animal fascinant et son histoire</p>
+    </div>
 
-    {{ include('animals/_form.html.twig') }}
-
-    <a href="{{ path('app_animals_index') }}">back to list</a>
+    <!-- Form -->
+    <div class="fade-in-up">
+        {{ include('animals/_form.html.twig') }}
+    </div>
 {% endblock %}
