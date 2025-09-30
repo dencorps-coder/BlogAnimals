@@ -15,22 +15,18 @@ class Comment
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'comment')]
-    private ?self $comment = null;
-
     /**
      * @var Collection<int, Animals>
      */
     #[ORM\OneToMany(targetEntity: Animals::class, mappedBy: 'comment')]
-    private Collection $comment_id;
+    private Collection $animals;
 
     #[ORM\Column(length: 2000)]
     private ?string $commentText = null;
 
     public function __construct()
     {
-        $this->comment = new ArrayCollection();
-        $this->comment_id = new ArrayCollection();
+        $this->animals = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -38,64 +34,30 @@ class Comment
         return $this->id;
     }
 
-    public function getComment(): ?self
-    {
-        return $this->comment;
-    }
-
-    public function setComment(?self $comment): static
-    {
-        $this->comment = $comment;
-
-        return $this;
-    }
-
-    public function addComment(self $comment): static
-    {
-        if (!$this->comment->contains($comment)) {
-            $this->comment->add($comment);
-            $comment->setComment($this);
-        }
-
-        return $this;
-    }
-
-    public function removeComment(self $comment): static
-    {
-        if ($this->comment->removeElement($comment)) {
-            // set the owning side to null (unless already changed)
-            if ($comment->getComment() === $this) {
-                $comment->setComment(null);
-            }
-        }
-
-        return $this;
-    }
-
     /**
      * @return Collection<int, Animals>
      */
-    public function getCommentId(): Collection
+    public function getAnimals(): Collection
     {
-        return $this->comment_id;
+        return $this->animals;
     }
 
-    public function addCommentId(Animals $commentId): static
+    public function addAnimal(Animals $animal): static
     {
-        if (!$this->comment_id->contains($commentId)) {
-            $this->comment_id->add($commentId);
-            $commentId->setComment($this);
+        if (!$this->animals->contains($animal)) {
+            $this->animals->add($animal);
+            $animal->setComment($this);
         }
 
         return $this;
     }
 
-    public function removeCommentId(Animals $commentId): static
+    public function removeAnimal(Animals $animal): static
     {
-        if ($this->comment_id->removeElement($commentId)) {
+        if ($this->animals->removeElement($animal)) {
             // set the owning side to null (unless already changed)
-            if ($commentId->getComment() === $this) {
-                $commentId->setComment(null);
+            if ($animal->getComment() === $this) {
+                $animal->setComment(null);
             }
         }
 
