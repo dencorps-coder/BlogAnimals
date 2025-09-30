@@ -1,3 +1,54 @@
+/* CSS personnalisé pour le blog des animaux */
+
 body {
-    background-color: skyblue;
+    background-color: #f8f9fa;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Style pour les cartes d'animaux */
+.card {
+    transition: transform 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Style pour les images d'animaux */
+.card-img-top {
+    border-radius: 10px 10px 0 0;
+}
+
+/* Style pour le titre principal */
+h1 {
+    color: #2c3e50;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Style pour les boutons */
+.btn {
+    border-radius: 25px;
+    padding: 8px 20px;
+    font-weight: 500;
+}
+
+/* Style pour la navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Style pour les badges */
+.badge {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+}
+
+/* Style pour les commentaires de date */
+.text-muted {
+    font-size: 0.9rem;
 }

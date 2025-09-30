@@ -1,39 +1,64 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des Animaux{% endblock %}
+{% block title %}Blog des Animaux{% endblock %}
 
 {% block body %}
-    <h1>Liste des Animaux</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Type</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for animal in animals %}
-            <tr>
-                <td>{{ animal.id }}</td>
-                <td>{{ animal.name }}</td>
-                <td>{{ animal.type ? animal.type.name : 'Non défini' }}</td>
-                <td>{{ animal.description }}</td>
-                <td>
-                    <a href="{{ path('app_animals_show', {'id': animal.id}) }}" class="btn btn-info">Voir</a>
-                    <a href="{{ path('app_animals_edit', {'id': animal.id}) }}" class="btn btn-warning">Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">Aucun animal trouvé</td>
-            </tr>
+    <div class="container">
+        <h1 class="text-center mb-4">🐾 Blog des Animaux 🐾</h1>
+        
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
         {% endfor %}
-        </tbody>
-    </table>
 
-    <a href="{{ path('app_animals_new') }}" class="btn btn-success">Créer un nouvel animal</a>
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+        
+        <div class="text-center mb-4">
+            <a href="{{ path('app_animals_new') }}" class="btn btn-success">
+                + Ajouter un animal
+            </a>
+        </div>
+
+        <div class="row">
+            {% for animal in animals %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        {% if animal.imageName %}
+                            <img src="{{ asset('uploads/animals/' ~ animal.imageName) }}" class="card-img-top" alt="{{ animal.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-paw fa-3x text-muted"></i>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="card-body">
+                            <h5 class="card-title">{{ animal.name }}</h5>
+                            <p class="text-muted">{{ animal.type }}</p>
+                            <p class="card-text">{{ animal.description|slice(0, 100) }}{% if animal.description|length > 100 %}...{% endif %}</p>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> {{ animal.createdAt|date('d/m/Y à H:i') }}
+                            </small>
+                            
+                            <div class="d-flex justify-content-between">
+                                <a href="{{ path('app_animals_show', {'id': animal.id}) }}" class="btn btn-primary btn-sm">Voir</a>
+                                <a href="{{ path('app_animals_edit', {'id': animal.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12 text-center">
+                    <h3>Aucun animal trouvé</h3>
+                    <p>Commencez par ajouter votre premier animal !</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
 {% endblock %}
