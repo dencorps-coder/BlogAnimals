@@ -51,21 +51,15 @@ class AnimalsController extends AbstractController
         // Si le formulaire est envoyé et valide
         if ($formulaire->isSubmitted() && $formulaire->isValid()) {
             
-            // Gestion de l'upload de l'image
+            // Upload de l'image (version simple)
             $fichierImage = $formulaire->get('imageFile')->getData();
             if ($fichierImage) {
-                try {
-                    // Crée un nom unique pour l'image
-                    $nomUnique = time() . '.' . $fichierImage->guessExtension();
-                    
-                    // Déplace l'image dans le dossier uploads
-                    $fichierImage->move('public/uploads/animals', $nomUnique);
-                    $nouvelAnimal->setImageName($nomUnique);
-                    
-                    $this->addFlash('success', 'Image uploadée avec succès !');
-                } catch (\Exception $e) {
-                    $this->addFlash('error', 'Erreur upload: ' . $e->getMessage());
-                }
+                // Nom simple : timestamp + extension
+                $nomFichier = time() . '.' . $fichierImage->guessExtension();
+                
+                // Déplacer le fichier
+                $fichierImage->move($this->getParameter('animal_dir'), $nomFichier);
+                $nouvelAnimal->setImageName($nomFichier);
             }
 
             // Sauvegarde l'animal en base de données
@@ -98,15 +92,15 @@ class AnimalsController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Upload de l'image pour la modification (version simple)
+            // Upload de l'image pour la modification
             $imageFile = $form->get('imageFile')->getData();
             if ($imageFile) {
                 // Nom simple : timestamp + extension
-                $newFilename = time() . '.' . $imageFile->guessExtension();
+                $nomFichier = time() . '.' . $imageFile->guessExtension();
                 
                 // Déplacer le fichier
-                $imageFile->move('public/uploads/animals', $newFilename);
-                $animal->setImageName($newFilename);
+                $imageFile->move($this->getParameter('animal_dir'), $nomFichier);
+                $animal->setImageName($nomFichier);
             }
 
             $entityManager->flush();
@@ -120,7 +114,7 @@ class AnimalsController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_animals_delete', methods: ['POST'])]
+    #[Route('/{id}/delete', name: 'app_animals_delete', methods: ['POST'])]
     public function delete(Request $request, Animals $animal, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$animal->getId(), $request->getPayload()->getString('_token'))) {
