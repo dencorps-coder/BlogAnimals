@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Animal{% endblock %}
+
+{% block body %}
+    <h1>Créer un nouvel animal</h1>
+
+    {{ include('animals/_form.html.twig') }}
+
+    <a href="{{ path('app_animals_index') }}" class="btn btn-secondary">Retour à la liste</a>
+{% endblock %}
